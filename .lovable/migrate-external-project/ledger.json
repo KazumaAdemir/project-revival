@@ -3,22 +3,22 @@
     "capability": "code",
     "source": "React + Vite, 11 routes",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Port into Lovable web app"
+    "status": "ported",
+    "next_action": "Original public pages and administrative tools recreated; administrator CRUD awaits authorized account verification"
   },
   {
     "capability": "schema",
     "source": "categories, products, reservations, admin_users",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Create Cloud schema and protected roles"
+    "status": "verified",
+    "next_action": "Cloud schema applied; 55 gifts, six categories, private reservations and protected roles checked"
   },
   {
     "capability": "records",
-    "source": "No database export attached; bundled catalog in source",
+    "source": "55 source-bundled gifts imported; no live database export attached",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Request database CSV/JSON exports after preview"
+    "next_action": "Attach CSV/JSON exports for existing live products, categories, reservations and administrator users"
   },
   {
     "capability": "auth identities",
@@ -31,29 +31,29 @@
     "capability": "authorization",
     "source": "Admin pages and writes",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Enforce server-controlled admin roles"
+    "status": "partially_verified",
+    "next_action": "Signed-out admin routes blocked and visitor names hidden; signed-in admin CRUD waits for imported account"
   },
   {
     "capability": "uploaded file bytes",
     "source": "Bundled SVGs and image; external product URLs",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Preserve bundled assets and URLs"
+    "status": "preserved",
+    "next_action": "Source favicon and bundled artwork retained; external image URLs preserved but several unavailable"
   },
   {
     "capability": "external providers",
     "source": "Retail purchase links and Google Fonts",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Check representative paths"
+    "status": "partially_verified",
+    "next_action": "Source retail links and fonts retained; existing placeholders, unavailable images, research links and mystery item need real details"
   },
   {
     "capability": "public endpoints",
     "source": "Reservation RPCs and dashboard RPC",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Preserve signatures and enforce access"
+    "status": "partially_verified",
+    "next_action": "Reservation creation, reload persistence and duplicate prevention checked; cancellation and received-gift RPCs wait for administrator verification"
   },
   {
     "capability": "callbacks",
@@ -80,8 +80,8 @@
     "capability": "secrets",
     "source": "Source database configuration replaced",
     "outcome": "replace",
-    "status": "in_progress",
-    "next_action": "Use Cloud configuration"
+    "status": "verified",
+    "next_action": "Cloud configuration supplied; old database credentials not requested"
   },
   {
     "capability": "cutover",
@@ -94,7 +94,7 @@
     "capability": "verification",
     "source": "Routes, CRUD, reservations, auth",
     "outcome": "verify",
-    "status": "in_progress",
-    "next_action": "Exercise browser and Cloud paths"
+    "status": "partially_verified",
+    "next_action": "Build and three tests pass; public routes, filters, mobile menu and real reservation checked; signed-in CRUD and imported-user flow pending"
   }
 ]

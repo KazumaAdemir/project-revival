@@ -1,3 +1,4 @@
+import {SourceImage} from '@/components/wishlist/SourceImage';
 import { createFileRoute } from '@tanstack/react-router';
 import { catalogOptions, useCatalog } from '@/lib/catalog';
 import { pageHead, CatalogError, CatalogNotFound } from '@/lib/page-meta';
@@ -194,7 +195,7 @@ function Home() {
                 className="nb-card overflow-hidden group block"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-nb-black/5">
-                  <img
+                  <SourceImage
                     src={product.image_url}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"

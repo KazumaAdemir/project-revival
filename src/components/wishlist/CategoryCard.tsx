@@ -18,7 +18,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string | undefin
   'book-marked': BookMarked,
   'wrench': Wrench,
   'gift': Gift,
-} | undefined;
+};
 
 export function CategoryCard({ name, slug, color, icon, count, description }: CategoryCardProps) {
   const IconComponent = iconMap[icon] || Gift;

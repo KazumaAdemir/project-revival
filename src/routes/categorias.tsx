@@ -1,3 +1,4 @@
+import {SourceImage} from '@/components/wishlist/SourceImage';
 import { createFileRoute } from '@tanstack/react-router';
 import { catalogOptions, useCatalog } from '@/lib/catalog';
 import { pageHead, CatalogError, CatalogNotFound } from '@/lib/page-meta';
@@ -100,7 +101,7 @@ function Categories() {
                             className="nb-card p-4 flex items-start gap-4 group"
                           >
                             <div className="w-16 h-16 flex-shrink-0 rounded-nb-sm bg-nb-black/5 overflow-hidden">
-                              <img
+                              <SourceImage
                                 src={product.image_url}
                                 alt={product.name}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

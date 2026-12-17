@@ -8,11 +8,12 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, Suspense, type ReactNode } from "react";
+import { useEffect, useState, Suspense, type ReactNode } from "react";
 
 import { useLocation } from '@tanstack/react-router';
 import { Header } from '@/components/wishlist/Header';
 import { Footer } from '@/components/wishlist/Footer';
+import { supabase } from '@/integrations/supabase/client';
 import { Toaster } from 'sonner';
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -126,11 +127,15 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
-  const privatePage = location.pathname.startsWith("/admin") || location.pathname === "/reset-password";
+  const router = useRouter();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); const { data: { subscription } } = supabase.auth.onAuthStateChange(event => { if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return; setTimeout(() => { void router.invalidate(); if(event !== "SIGNED_OUT") void queryClient.invalidateQueries(); }, 0); }); return () => subscription.unsubscribe(); }, [router, queryClient]);
+  const privatePage = location.pathname.startsWith("/admin") || location.pathname === "/reset-password" || location.pathname === "/auth";
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {hydrated && <span data-testid="app-hydrated" className="sr-only">Aplicativo pronto</span>}
       <Toaster position="bottom-right" />
       {privatePage ? <Outlet /> : <div className="min-h-screen flex flex-col"><Suspense fallback={<div className="h-20 border-b-2" />}><Header /></Suspense><main className="flex-1"><Outlet /></main><Footer /></div>}
     </QueryClientProvider>

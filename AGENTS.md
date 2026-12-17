@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack Start file routes; protected administrator pages live under the client-only `_authenticated` layout, preserving source URLs.
+- Store catalog and reservations in Lovable Cloud; use authenticated RLS and server-controlled user_roles for administration, and atomic reservation RPCs to prevent duplicate gifts.
+- Keep original wishlist controls under components/wishlist and the source visual tokens in styles.css to preserve the imported design.

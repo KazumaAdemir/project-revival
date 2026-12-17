@@ -1,5 +1,7 @@
+import {SourceImage} from './SourceImage';
+import {validateVisitorName,canReserve} from '@/lib/wishlist-rules';
 import { ExternalLink, CheckCircle, Clock, Truck } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from './ui/Button';
 import { Badge } from './ui/Badge';
 import { Card, CardContent, CardFooter } from './ui/Card';
@@ -25,14 +27,16 @@ interface ReserveRpcResult {
 
 export function ProductCard({ product, variant = 'default', onReserve }: ProductCardProps) {
   const queryClient = useQueryClient();
+  const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);
   const [isReserving, setIsReserving] = useState(false);
   const [reserveDialogOpen, setReserveDialogOpen] = useState(false);
   const [visitorName, setVisitorName] = useState('');
   const [reserveError, setReserveError] = useState('');
 
   const handleReserve = async () => {
-    if (!visitorName.trim()) {
-      setReserveError('Por favor, informe seu primeiro nome');
+    const nameError = validateVisitorName(visitorName);
+    if (nameError) {
+      setReserveError(nameError);
       return;
     }
 
@@ -82,7 +86,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
     return (
       <div className="nb-card p-4 flex items-center gap-4">
         <div className="w-20 h-20 flex-shrink-0 rounded-nb-sm bg-nb-black/5 overflow-hidden">
-          <img 
+          <SourceImage 
             src={product.image_url} 
             alt={product.name} 
             className="w-full h-full object-cover"
@@ -108,9 +112,10 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
 
   return (
     <Card variant="interactive" className="h-full flex flex-col">
+      {ready && <span data-testid="gift-ready" className="sr-only">Presente pronto</span>}
       {/* Image */}
       <div className="relative aspect-[4/5] overflow-hidden bg-nb-black/5">
-        <img
+        <SourceImage
           src={product.image_url}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
@@ -177,7 +182,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
               variant={product.status === 'available' ? 'primary' : 'outline'} 
               size="lg" 
               className="w-full"
-              disabled={product.status !== 'available' || isReserving}
+              disabled={!canReserve(product.status) || isReserving}
               onClick={handleOpenReserve}
             >
               {product.status === 'available' 

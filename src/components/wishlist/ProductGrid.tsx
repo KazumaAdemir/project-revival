@@ -20,9 +20,9 @@ export function ProductGrid({
   showFilters = true,
   initialCategory 
 }: ProductGridProps) {
-  const search = useSearch({ from: '/produtos/' });
-  const navigate = useNavigate({ from: '/produtos/' });
-  const update = (values: Record<string, string | number | boolean | undefined>) => { void navigate({ to: '.', search: (prev) => ({ ...prev, ...values }), replace: true }); };
+  const search = useSearch({ from: '/produtos' });
+  const navigate = useNavigate({ from: '/produtos' });
+  const update = (values: Record<string, string | number | boolean | undefined>) => { void navigate({ to: '/produtos', search: (prev) => ({ ...prev, ...values }), replace: true }); };
   const searchQuery = search.search || '';
   const selectedCategory = search.category || initialCategory || 'all';
   const priceRange: [number, number] = [search.min ?? 0, search.max ?? 10000];
@@ -113,7 +113,7 @@ export function ProductGrid({
     gifted: products.filter(p => p.status === 'gifted').length,
   }), [products]);
 
-  const handleClearFilters = () => { void navigate({ to: '.', search: {}, replace: true }); };
+  const handleClearFilters = () => { void navigate({ to: '/produtos', search: {}, replace: true }); };
 
   const hasActiveFilters = searchQuery || selectedCategory !== 'all' || 
     priceRange[0] > 0 || priceRange[1] < 10000 || showOnlyAvailable;
