@@ -6,5 +6,7 @@
 - [ ] Existing live data and administrator identities: waiting for CSV/JSON exports from the original service.
 - [ ] Administrator create/edit/delete, cancellation and received-gift verification: waiting for an authorized administrator account; test account creation was declined.
 - [ ] Imported-user email verification, new password and original-record access: waiting for exports and user verification.
-- [ ] Unavailable original product images, two research links and mystery item: waiting for correct source images and product details.
+- [ ] Repair product images using verified exact-product sources; preserve layout and test all categories, reload and fallback.
+- [ ] Verify and repair exact Konosuba manga volume 10–19 images; user confirmed manga, not light novels.
+- [ ] Two research links and mystery item: waiting for identifiable product details when sources cannot establish them.
 - [ ] Publishing and cutover: waiting for verification and user publishing.

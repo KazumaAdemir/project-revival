@@ -89,7 +89,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
           <SourceImage 
             src={product.image_url} 
             alt={product.name} 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             loading="lazy"
           />
         </div>
@@ -118,7 +118,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
         <SourceImage
           src={product.image_url}
           alt={product.name}
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
           loading="lazy"
         />
         {/* Status Badge on Image */}
