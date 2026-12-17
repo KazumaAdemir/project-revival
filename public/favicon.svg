@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .nb-fill { fill: #171717; }
+      .nb-accent { fill: #FFD84D; }
+    </style>
+  </defs>
+  <!-- Background -->
+  <rect width="100" height="100" rx="8" fill="#F5F0E8" stroke="#171717" stroke-width="3"/>
+  <!-- Gift box base -->
+  <rect x="25" y="45" width="50" height="35" rx="3" class="nb-fill"/>
+  <!-- Gift box lid -->
+  <rect x="22" y="40" width="56" height="12" rx="3" class="nb-accent" stroke="#171717" stroke-width="2"/>
+  <!-- Ribbon vertical -->
+  <rect x="48" y="40" width="4" height="40" class="nb-accent"/>
+  <!-- Ribbon horizontal -->
+  <rect x="25" y="58" width="50" height="4" class="nb-accent"/>
+  <!-- Bow -->
+  <path d="M50 35 L45 30 L50 25 L55 30 Z" class="nb-accent" stroke="#171717" stroke-width="1.5"/>
+  <path d="M50 35 L45 40 L50 35 L55 40 Z" class="nb-accent" stroke="#171717" stroke-width="1.5"/>
+  <!-- Text T -->
+  <text x="50" y="72" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" fill="#171717" text-anchor="middle" dominant-baseline="middle">T</text>
+</svg>

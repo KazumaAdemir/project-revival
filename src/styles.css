@@ -154,3 +154,245 @@
     color: var(--color-foreground);
   }
 }
+
+@theme {
+ --color-nb-white: #FFFFFF; --color-nb-off-white: #F5F0E8; --color-nb-black: #171717; --color-nb-yellow: #FFD84D; --color-nb-blue: #7EA7FF; --color-nb-green: #B7E4C7; --color-nb-pink: #FF9DB5;
+ --font-display: 'Space Grotesk', sans-serif; --font-body: 'Inter', sans-serif;
+ --text-display-xl: clamp(2.5rem,5vw,4rem); --text-display-xl--line-height: 1.1;
+ --text-display-lg: clamp(2rem,4vw,3rem); --text-display-lg--line-height: 1.15;
+ --text-display-md: clamp(1.5rem,3vw,2rem); --text-display-md--line-height: 1.2;
+ --text-display-sm: clamp(1.25rem,2.5vw,1.5rem); --text-display-sm--line-height: 1.25;
+ --text-body-lg: 1.125rem; --text-body-lg--line-height: 1.6;
+ --text-body: 1rem; --text-body--line-height: 1.6;
+ --text-body-sm: .875rem; --text-body-sm--line-height: 1.5;
+ --text-caption: .75rem; --text-caption--line-height: 1.4;
+ --shadow-nb: 4px 4px 0 #171717; --shadow-nb-lg: 6px 6px 0 #171717; --shadow-nb-sm: 2px 2px 0 #171717;
+ --radius-nb: 6px; --radius-nb-sm: 4px; --radius-nb-lg: 10px;
+ --ease-nb: cubic-bezier(.4,0,.2,1);
+}
+@utility border-nb { border-width: 2px; }
+@utility duration-nb { transition-duration: 150ms; }
+@source inline('text-nb-blue text-nb-yellow text-nb-green text-nb-pink text-nb-black bg-nb-blue bg-nb-yellow bg-nb-green bg-nb-pink');
+@layer base {
+  * {
+    @apply border-nb-black;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-nb-off-white text-nb-black font-body antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  :focus-visible {
+    @apply outline-none ring-2 ring-nb-black ring-offset-2 ring-offset-nb-off-white;
+  }
+  
+  ::selection {
+    @apply bg-nb-black text-nb-white;
+  }
+}
+
+
+  /* Neo-Brutalism Card */
+  @utility nb-card {
+    @apply bg-nb-white border-nb-black border-nb rounded-nb shadow-nb transition-all duration-nb ease-nb;
+    &:hover { @apply -translate-x-1 -translate-y-1 shadow-nb-lg; }
+    &:active { @apply translate-x-0 translate-y-0 shadow-nb-sm; }
+  }
+  
+
+  
+
+  
+  /* Neo-Brutalism Button */
+  @utility nb-btn {
+    @apply relative inline-flex items-center justify-center font-display font-bold border-nb-black border-nb rounded-nb 
+           transition-all duration-nb ease-nb focus:outline-none focus-visible:ring-2 focus-visible:ring-nb-black 
+           focus-visible:ring-offset-2 focus-visible:ring-offset-nb-off-white disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  @utility nb-btn-primary {
+    @apply nb-btn bg-nb-black text-nb-white shadow-nb hover:-translate-x-1 hover:-translate-y-1 hover:shadow-nb-lg 
+           active:translate-x-0 active:translate-y-0 active:shadow-nb-sm;
+  }
+  
+  @utility nb-btn-secondary {
+    @apply nb-btn bg-nb-yellow text-nb-black shadow-nb hover:-translate-x-1 hover:-translate-y-1 hover:shadow-nb-lg
+           active:translate-x-0 active:translate-y-0 active:shadow-nb-sm;
+  }
+  
+  @utility nb-btn-accent {
+    @apply nb-btn bg-nb-blue text-nb-black shadow-nb hover:-translate-x-1 hover:-translate-y-1 hover:shadow-nb-lg
+           active:translate-x-0 active:translate-y-0 active:shadow-nb-sm;
+  }
+  
+  @utility nb-btn-success {
+    @apply nb-btn bg-nb-green text-nb-black shadow-nb hover:-translate-x-1 hover:-translate-y-1 hover:shadow-nb-lg
+           active:translate-x-0 active:translate-y-0 active:shadow-nb-sm;
+  }
+  
+  @utility nb-btn-warning {
+    @apply nb-btn bg-nb-pink text-nb-black shadow-nb hover:-translate-x-1 hover:-translate-y-1 hover:shadow-nb-lg
+           active:translate-x-0 active:translate-y-0 active:shadow-nb-sm;
+  }
+  
+  @utility nb-btn-outline {
+    @apply nb-btn bg-transparent text-nb-black shadow-nb hover:bg-nb-black hover:text-nb-white
+           hover:-translate-x-1 hover:-translate-y-1 hover:shadow-nb-lg
+           active:translate-x-0 active:translate-y-0 active:shadow-nb-sm;
+  }
+  
+  @utility nb-btn-ghost {
+    @apply nb-btn bg-transparent text-nb-black shadow-none hover:bg-nb-yellow hover:shadow-nb
+           hover:-translate-x-1 hover:-translate-y-1
+           active:translate-x-0 active:translate-y-0;
+  }
+  
+  @utility nb-btn-sm {
+    @apply px-3 py-1.5 text-caption gap-1.5;
+  }
+  
+  @utility nb-btn-md {
+    @apply px-5 py-2.5 text-body-sm gap-2;
+  }
+  
+  @utility nb-btn-lg {
+    @apply px-7 py-3.5 text-body gap-2.5;
+  }
+  
+  /* Neo-Brutalism Input */
+  @utility nb-input {
+    @apply w-full bg-nb-white border-nb-black border-nb rounded-nb-sm px-4 py-3 text-body 
+           placeholder:text-nb-black/40 transition-all duration-nb ease-nb
+           focus:outline-none focus:ring-2 focus:ring-nb-black focus:ring-offset-1 focus:ring-offset-nb-off-white
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  @utility nb-label {
+    @apply block text-body-sm font-semibold mb-2 text-nb-black;
+  }
+  
+  /* Category Badge */
+  @utility nb-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-nb-sm text-caption font-semibold border-nb-black border-nb;
+  }
+  
+  @utility nb-badge-books { @apply bg-nb-blue text-nb-black; }
+  @utility nb-badge-perfumes { @apply bg-nb-pink text-nb-black; }
+  @utility nb-badge-hygiene { @apply bg-nb-green text-nb-black; }
+  @utility nb-badge-manga { @apply bg-nb-yellow text-nb-black; }
+  @utility nb-badge-tools { @apply bg-nb-black text-nb-white; }
+  @utility nb-badge-misc { @apply bg-nb-pink/50 text-nb-black; }
+  
+  /* Status Badge */
+  @utility nb-status {
+    @apply inline-flex items-center px-3 py-1.5 rounded-nb-sm text-caption font-semibold border-nb-black border-nb;
+  }
+  
+  @utility nb-status-available { @apply bg-nb-green text-nb-black; }
+  @utility nb-status-reserved { @apply bg-nb-yellow text-nb-black; }
+  @utility nb-status-gifted { @apply bg-nb-blue text-nb-white; }
+  
+  /* Skeleton Loader */
+  @utility nb-skeleton {
+    @apply animate-pulse bg-nb-black/10 rounded-nb-sm;
+  }
+  
+  /* Container */
+  @utility nb-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Section */
+  @utility nb-section {
+    @apply py-16 sm:py-24;
+  }
+  
+  /* Grid */
+  @utility nb-grid {
+    @apply grid gap-6 sm:gap-8;
+  }
+  
+  @utility nb-grid-cols-1 { @apply grid-cols-1; }
+  @utility nb-grid-cols-2 { @apply sm:grid-cols-2; }
+  @utility nb-grid-cols-3 { @apply sm:grid-cols-2 lg:grid-cols-3; }
+  @utility nb-grid-cols-4 { @apply sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
+  
+  /* Heading Styles */
+  @utility nb-heading-xl { @apply font-display font-bold uppercase tracking-tight text-display-xl; }
+  @utility nb-heading-lg { @apply font-display font-bold uppercase tracking-tight text-display-lg; }
+  @utility nb-heading-md { @apply font-display font-bold uppercase tracking-tight text-display-md; }
+  @utility nb-heading-sm { @apply font-display font-bold uppercase tracking-tight text-display-sm; }
+  
+  @utility nb-body-lg { @apply font-body text-body-lg; }
+  @utility nb-body { @apply font-body text-body; }
+  @utility nb-body-sm { @apply font-body text-body-sm; }
+  @utility nb-caption { @apply font-body text-caption uppercase tracking-wide; }
+  
+  /* Divider */
+  @utility nb-divider {
+    @apply w-full border-t-2 border-nb-black my-8;
+  }
+  
+  /* Tooltip */
+  @utility nb-tooltip {
+    @apply absolute z-50 px-3 py-2 text-caption font-semibold text-nb-white bg-nb-black rounded-nb-sm shadow-nb;
+  }
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-in {
+    animation: animateIn 0.3s ease-out forwards;
+  }
+  
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-nb-off-white;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-nb-black rounded-nb-sm border-2 border-nb-off-white;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-nb-black/80;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+.nb-badge-livros { background: var(--color-nb-blue); } .nb-badge-perfumes { background: var(--color-nb-pink); } .nb-badge-higiene { background: var(--color-nb-green); } .nb-badge-mangas { background: var(--color-nb-yellow); } .nb-badge-ferramentas { background: var(--color-nb-black); color: white; } .nb-badge-diversos { background: var(--color-nb-pink); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
