@@ -2,9 +2,17 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SourceImage } from '@/components/wishlist/SourceImage';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('product image requests', () => {
+  it('recognizes an image that finished before hydration', () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+    vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockReturnValue('https://example.com/cached.jpg');
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(600);
+    render(<SourceImage src="https://example.com/cached.jpg" alt="Livro" />);
+    expect(screen.getByRole('img', { name: 'Livro' })).toHaveAttribute('data-image-state', 'loaded');
+  });
+
   it('keeps a loading image until its request succeeds', () => {
     const onLoad = vi.fn();
     render(<SourceImage src="https://example.com/book.jpg" alt="Livro" onLoad={onLoad} />);
