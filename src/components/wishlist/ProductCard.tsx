@@ -94,7 +94,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
           />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <h3 className="nb-heading-sm truncate">{product.name}</h3>
             <Badge variant="category" category={product.category}>
               {product.category}
@@ -128,7 +128,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
           </Badge>
         </div>
         {/* Category Badge on Image */}
-        <div className="absolute top-3 right-3">
+        <div className="absolute bottom-3 right-3 max-w-[65%]">
           <Badge variant="category" category={product.category} className="shadow-nb">
             {product.category}
           </Badge>
@@ -158,7 +158,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
         </p>
 
         {/* Price & Store */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span className="nb-heading-sm">{formatPrice(product.price)}</span>
           {product.store && (
             <span className="nb-caption text-nb-black/50">{product.store}</span>

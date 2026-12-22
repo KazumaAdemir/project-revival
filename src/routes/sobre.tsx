@@ -4,6 +4,7 @@ import { pageHead, CatalogError, CatalogNotFound } from '@/lib/page-meta';
 import { Link } from '@tanstack/react-router';
 import { Gift, Heart, Code, Palette, Shield, Globe, Sparkles } from 'lucide-react';
 import { Button } from '@/components/wishlist/ui/Button';
+import { CategoryCard } from '@/components/wishlist/CategoryCard';
 import { cn } from '@/lib/wishlist-utils';
 
 const techStack = [
@@ -49,6 +50,7 @@ const features = [
 ];
 
 function About() {
+  const { categoriesData } = useCatalog();
   return (
     <div className="min-h-screen">
       {/* Hero */}
@@ -57,7 +59,7 @@ function About() {
           <div className="absolute top-0 right-0 w-96 h-96 bg-nb-yellow/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-nb-blue/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
-          <div className="relative max-w-3xl mx-auto text-center py-12 lg:py-20">
+          <div className="relative max-w-3xl mx-auto text-center py-4 sm:py-12 lg:py-20">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-nb-black rounded-nb shadow-nb-lg mb-8">
               <Gift className="w-10 h-10 text-nb-white" aria-hidden="true" />
             </div>
@@ -134,40 +136,7 @@ function About() {
           </div>
 
           <div className="nb-grid nb-grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <div className="nb-card p-6 border-l-4 border-nb-blue">
-              <h3 className="nb-heading-md mb-4 flex items-center gap-2">
-                📚 Livros (33)
-              </h3>
-              <ul className="space-y-2 nb-body-sm text-nb-black/70">
-                <li>• Estoicismo: 5 títulos essenciais</li>
-                <li>• Filosofia: 10 clássicos ocidentais</li>
-                <li>• Economia e Política: 15 obras fundamentais</li>
-                <li>• + 2 sugestões de pesquisa</li>
-              </ul>
-            </div>
-
-            <div className="nb-card p-6 border-l-4 border-nb-pink">
-              <h3 className="nb-heading-md mb-4 flex items-center gap-2">
-                🌸 Perfumes (6) + Higiene (1)
-              </h3>
-              <ul className="space-y-2 nb-body-sm text-nb-black/70">
-                <li>• Noites frias: Strong Intense, The Real Commander</li>
-                <li>• Dias quentes: Profondo, Brise Amalfi</li>
-                <li>• Dia a dia: Extreme Alura, Hall Ury Sport</li>
-                <li>• Higiene: O Aristocrata</li>
-              </ul>
-            </div>
-
-            <div className="nb-card p-6 border-l-4 border-nb-yellow">
-              <h3 className="nb-heading-md mb-4 flex items-center gap-2">
-                📖 Mangás (10) + Ferramentas (3) + Diversos (4)
-              </h3>
-              <ul className="space-y-2 nb-body-sm text-nb-black/70">
-                <li>• KonoSuba: Volumes 10 a 19 (NewPOP)</li>
-                <li>• Ferramentas: Kit Amazon, Alicate crimpador, Soprador turbo</li>
-                <li>• Diversos: Steam Gift Card, Camiseta FURIA, Aparador Kemei, Item misterioso</li>
-              </ul>
-            </div>
+            {categoriesData.map(cat => <CategoryCard key={cat.slug} name={cat.name} slug={cat.slug} color={cat.color} icon={cat.icon} count={cat.product_count} description={cat.description} />)}
           </div>
         </div>
       </section>

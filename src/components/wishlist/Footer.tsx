@@ -1,7 +1,12 @@
 import { Link } from '@tanstack/react-router';
 import { Gift, Heart, ExternalLink, Mail } from 'lucide-react';
 
+import { useCatalog } from '@/lib/catalog';
+import { CategoryIcon } from './CategoryIcon';
+import { categoryStyle } from '@/lib/category-presentation';
+
 export function Footer() {
+  const { categoriesData } = useCatalog();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -55,37 +60,13 @@ export function Footer() {
           {/* Categories */}
           <nav aria-label="Categorias">
             <h3 className="nb-heading-sm mb-4">CATEGORIAS</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/produtos" search={{ category: "livros" }} className="nb-body text-nb-white/70 hover:text-nb-blue transition-colors duration-nb flex items-center gap-2">
-                  Livros
+            <ul className="space-y-1">
+              {categoriesData.map(category => <li key={category.slug}>
+                <Link to="/produtos" search={{ category: category.slug }} className="nb-body text-nb-white/70 hover:text-nb-yellow flex items-center gap-3 min-h-11">
+                  <span className="rounded-nb-sm p-1" style={categoryStyle(category.color)}><CategoryIcon icon={category.icon} /></span>
+                  {category.name}
                 </Link>
-              </li>
-              <li>
-                <Link to="/produtos" search={{ category: "perfumes" }} className="nb-body text-nb-white/70 hover:text-nb-pink transition-colors duration-nb flex items-center gap-2">
-                  Perfumes
-                </Link>
-              </li>
-              <li>
-                <Link to="/produtos" search={{ category: "higiene" }} className="nb-body text-nb-white/70 hover:text-nb-green transition-colors duration-nb flex items-center gap-2">
-                  Higiene e Autocuidado
-                </Link>
-              </li>
-              <li>
-                <Link to="/produtos" search={{ category: "mangas" }} className="nb-body text-nb-white/70 hover:text-nb-yellow transition-colors duration-nb flex items-center gap-2">
-                  Mangás
-                </Link>
-              </li>
-              <li>
-                <Link to="/produtos" search={{ category: "ferramentas" }} className="nb-body text-nb-white/70 hover:text-nb-white transition-colors duration-nb flex items-center gap-2">
-                  Ferramentas
-                </Link>
-              </li>
-              <li>
-                <Link to="/produtos" search={{ category: "diversos" }} className="nb-body text-nb-white/70 hover:text-nb-pink/50 transition-colors duration-nb flex items-center gap-2">
-                  Diversos
-                </Link>
-              </li>
+              </li>)}
             </ul>
           </nav>
 

@@ -6,6 +6,10 @@ import { Link } from '@tanstack/react-router';
 import { Gift, Heart, ArrowRight, Shield, Truck } from 'lucide-react';
 import { Button } from '@/components/wishlist/ui/Button';
 import { CategoryCard } from '@/components/wishlist/CategoryCard';
+import { Badge } from '@/components/wishlist/ui/Badge';
+import { CategoryIcon } from '@/components/wishlist/CategoryIcon';
+import { categoryStyle } from '@/lib/category-presentation';
+import { formatPrice } from '@/lib/wishlist-utils';
 import type { ProductStatus } from '@/types/wishlist';
 
 function Home() {
@@ -53,7 +57,7 @@ function Home() {
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-nb-blue/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-nb-pink/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
-          <div className="relative max-w-4xl mx-auto text-center py-12 lg:py-20">
+          <div className="relative max-w-4xl mx-auto text-center py-4 sm:py-12 lg:py-20">
             {/* Logo */}
             <div className="inline-flex items-center justify-center w-20 h-20 bg-nb-black rounded-nb shadow-nb-lg mb-8">
               <Gift className="w-10 h-10 text-nb-white" aria-hidden="true" />
@@ -70,16 +74,16 @@ function Home() {
             </p>
 
             {/* Stats */}
-            <div className="flex flex-wrap justify-center gap-4 lg:gap-8 mb-10">
-              <div className="nb-card px-6 py-4 min-w-[140px]">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-8 mb-8">
+              <div className="nb-card px-2 sm:px-6 py-4 min-w-0">
                 <p className="nb-heading-lg text-nb-blue">{stats.total}+</p>
                 <p className="nb-caption">Presentes na lista</p>
               </div>
-              <div className="nb-card px-6 py-4 min-w-[140px]">
+              <div className="nb-card px-2 sm:px-6 py-4 min-w-0">
                 <p className="nb-heading-lg text-nb-green">{stats.categories}</p>
                 <p className="nb-caption">Categorias</p>
               </div>
-              <div className="nb-card px-6 py-4 min-w-[140px]">
+              <div className="nb-card px-2 sm:px-6 py-4 min-w-0">
                 <p className="nb-heading-lg text-nb-yellow">{stats.available}</p>
                 <p className="nb-caption">Disponíveis agora</p>
               </div>
@@ -102,11 +106,7 @@ function Home() {
 
             {/* Decorative stickers */}
             <div className="mt-16 flex flex-wrap justify-center gap-4" aria-hidden="true">
-              <span className="nb-badge nb-badge-books px-4 py-2">📚 Livros</span>
-              <span className="nb-badge nb-badge-perfumes px-4 py-2">🌸 Perfumes</span>
-              <span className="nb-badge nb-badge-manga px-4 py-2">📖 Mangás</span>
-              <span className="nb-badge nb-badge-tools px-4 py-2">🔧 Ferramentas</span>
-              <span className="nb-badge nb-badge-misc px-4 py-2">🎁 Diversos</span>
+              {categoriesData.map(cat => <span key={cat.slug} className="nb-badge px-3 py-2 gap-2" style={categoryStyle(cat.color)}><CategoryIcon icon={cat.icon} />{cat.name}</span>)}
             </div>
           </div>
         </div>
@@ -198,13 +198,11 @@ function Home() {
                   <SourceImage
                     src={product.image_url}
                     alt={product.name}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute top-3 left-3 right-3 flex justify-between">
-                    <span className="nb-badge nb-badge-books">
-                      {product.category}
-                    </span>
+                    <Badge variant="category" category={product.category}>{product.category}</Badge>
                     <span className="nb-badge nb-status-available">
                       {product.status === 'available' ? 'Disponível' : product.status === 'reserved' ? 'Reservado' : 'Presenteado'}
                     </span>
@@ -213,9 +211,9 @@ function Home() {
                 <div className="p-5">
                   <h3 className="nb-heading-sm mb-2 line-clamp-1">{product.name}</h3>
                   <p className="nb-body-sm text-nb-black/60 mb-3 line-clamp-2">{product.description}</p>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="nb-heading-sm">
-                      {product.price ? `R$ ${product.price.toFixed(2).replace('.', ',')}` : 'Preço sob consulta'}
+                      {formatPrice(product.price)}
                     </span>
                     <Button asChild variant="ghost" size="sm">
                       <Link to="/produtos/$id" params={{ id: product.id }}>

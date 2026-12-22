@@ -10,3 +10,8 @@
 - [ ] Verify and repair exact Konosuba manga volume 10–19 images; user confirmed manga, not light novels.
 - [ ] Two research links and mystery item: waiting for identifiable product details when sources cannot establish them.
 - [ ] Publishing and cutover: waiting for verification and user publishing.
+
+# Current mobile and catalog presentation tasks
+- [x] Verify public pages at 360, 390, 430 and 1280px, compact filters, reload and 44px button targets.
+- [x] Verify five new category labels, colors, icons, filters and footer with simulated responses; no database writes.
+- [x] Verify empty-image placeholder and missing-price wording in browser and tests.

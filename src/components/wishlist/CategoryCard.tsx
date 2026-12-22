@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
-import { BookOpen, SprayCan, Droplets, BookMarked, Wrench, Gift } from 'lucide-react';
+import { CategoryIcon } from './CategoryIcon';
+import { categoryStyle } from '@/lib/category-presentation';
 import { cn } from '@/lib/wishlist-utils';
 
 interface CategoryCardProps {
@@ -11,17 +12,7 @@ interface CategoryCardProps {
   description?: string | undefined;
 }
 
-const iconMap: Record<string, React.ComponentType<{ className?: string | undefined }>> = {
-  'book-open': BookOpen,
-  'spray-can': SprayCan,
-  'droplets': Droplets,
-  'book-marked': BookMarked,
-  'wrench': Wrench,
-  'gift': Gift,
-};
-
 export function CategoryCard({ name, slug, color, icon, count, description }: CategoryCardProps) {
-  const IconComponent = iconMap[icon] || Gift;
 
   return (
     <Link
@@ -37,14 +28,14 @@ export function CategoryCard({ name, slug, color, icon, count, description }: Ca
       <div 
         className={cn(
           'absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-nb',
-          color.replace('nb-badge-', 'bg-nb-').replace('nb-status-', 'bg-nb-')
+          ''
         )}
-        aria-hidden="true"
+        style={categoryStyle(color)} aria-hidden="true"
       />
 
       {/* Icon */}
       <div className="relative z-10 w-14 h-14 bg-nb-white/90 backdrop-blur-sm rounded-nb flex items-center justify-center shadow-nb group-hover:shadow-nb-lg transition-shadow duration-nb">
-        <IconComponent className="w-7 h-7 text-nb-black" aria-hidden="true" />
+        <CategoryIcon icon={icon} className="w-7 h-7 text-nb-black" />
       </div>
 
       {/* Content */}
@@ -54,7 +45,7 @@ export function CategoryCard({ name, slug, color, icon, count, description }: Ca
           <p className="nb-body-sm text-nb-black/60 mb-4">{description}</p>
         )}
         <div className="flex items-center gap-4">
-          <span className={cn('nb-badge font-semibold', color)}>
+          <span className="nb-badge font-semibold" style={categoryStyle(color)}>
             {count} {count === 1 ? 'produto' : 'produtos'}
           </span>
           <span className="nb-caption text-nb-black/50 group-hover:text-nb-black transition-colors duration-nb">

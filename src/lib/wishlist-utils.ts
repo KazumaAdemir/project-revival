@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatPrice(price: number | null | undefined): string {
-  if (price === null || price === undefined) return 'Preço sob consulta';
+  if (price === null || price === undefined) return 'Consultar preço na loja';
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
@@ -67,42 +67,6 @@ export function debounce<T extends (...args: unknown[]) => unknown>(
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => fn(...args), delay);
   };
-}
-
-export function getCategoryColor(category: string): string {
-  const colors: Record<string, string> = {
-    livros: 'nb-badge-books',
-    perfumes: 'nb-badge-perfumes',
-    higiene: 'nb-badge-hygiene',
-    mangas: 'nb-badge-manga',
-    ferramentas: 'nb-badge-tools',
-    diversos: 'nb-badge-misc',
-  };
-  return colors[category] || 'nb-badge-books';
-}
-
-export function getCategoryLabel(category: string): string {
-  const labels: Record<string, string> = {
-    livros: 'Livros',
-    perfumes: 'Perfumes',
-    higiene: 'Higiene e Autocuidado',
-    mangas: 'Mangás',
-    ferramentas: 'Ferramentas',
-    diversos: 'Diversos',
-  };
-  return labels[category] || category;
-}
-
-export function getCategoryIcon(category: string): string {
-  const icons: Record<string, string> = {
-    livros: 'book-open',
-    perfumes: 'spray-can',
-    higiene: 'droplets',
-    mangas: 'book-marked',
-    ferramentas: 'wrench',
-    diversos: 'gift',
-  };
-  return icons[category] || 'package';
 }
 
 export function getStatusColor(status: string): string {

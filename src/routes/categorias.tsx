@@ -5,6 +5,9 @@ import { pageHead, CatalogError, CatalogNotFound } from '@/lib/page-meta';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { CategoryCard } from '@/components/wishlist/CategoryCard';
+import { CategoryIcon } from '@/components/wishlist/CategoryIcon';
+import { categoryStyle } from '@/lib/category-presentation';
+import { formatPrice } from '@/lib/wishlist-utils';
 import { cn } from '@/lib/wishlist-utils';
 import type { ProductStatus } from '@/types/wishlist';
 
@@ -56,8 +59,8 @@ function Categories() {
                 <div key={cat.slug} className="nb-card p-6 lg:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div className="flex items-center gap-4">
-                      <div className={cn('w-12 h-12 rounded-nb flex items-center justify-center shadow-nb', cat.color.replace('nb-badge-', 'bg-nb-'))}>
-                        {/* Icon placeholder */}
+                      <div className="w-12 h-12 shrink-0 rounded-nb flex items-center justify-center shadow-nb" style={categoryStyle(cat.color)}>
+                        <CategoryIcon icon={cat.icon} className="w-6 h-6" />
                       </div>
                       <div>
                         <h3 className="nb-heading-md">{cat.name}</h3>
@@ -74,16 +77,16 @@ function Categories() {
                   </div>
 
                   {/* Stats */}
-                  <div className="grid grid-cols-3 gap-4 mb-6">
-                    <div className="nb-card p-4 text-center">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+                    <div className="nb-card p-2 sm:p-4 text-center">
                       <p className="nb-heading-lg text-nb-green">{availableProducts.length}</p>
                       <p className="nb-caption">Disponíveis</p>
                     </div>
-                    <div className="nb-card p-4 text-center">
+                    <div className="nb-card p-2 sm:p-4 text-center">
                       <p className="nb-heading-lg text-nb-yellow">{reservedProducts.length}</p>
                       <p className="nb-caption">Reservados</p>
                     </div>
-                    <div className="nb-card p-4 text-center">
+                    <div className="nb-card p-2 sm:p-4 text-center">
                       <p className="nb-heading-lg text-nb-blue">{giftedProducts.length}</p>
                       <p className="nb-caption">Presenteados</p>
                     </div>
@@ -104,7 +107,7 @@ function Categories() {
                               <SourceImage
                                 src={product.image_url}
                                 alt={product.name}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                                 loading="lazy"
                               />
                             </div>
@@ -113,11 +116,11 @@ function Categories() {
                               <p className="nb-body-sm text-nb-black/60 mb-2 line-clamp-1">
                                 {product.brand || product.author || ''}
                               </p>
-                              <div className="flex items-center justify-between">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="nb-heading-sm">
-                                  {product.price ? `R$ ${product.price.toFixed(2).replace('.', ',')}` : 'Sob consulta'}
+                                  {formatPrice(product.price)}
                                 </span>
-                                <span className={cn('nb-badge nb-badge-sm', cat.color)}>
+                                <span className="nb-badge nb-badge-sm" style={categoryStyle(cat.color)}>
                                   {product.status === 'available' ? 'Disponível' : product.status === 'reserved' ? 'Reservado' : 'Presenteado'}
                                 </span>
                               </div>

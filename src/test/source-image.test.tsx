@@ -45,7 +45,8 @@ describe('product image requests', () => {
 
   it('does not request an empty source and recovers when one is supplied', () => {
     const { rerender } = render(<SourceImage src="  " alt="Livro" />);
-    expect(screen.getByText('Imagem indisponível')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Livro' })).toHaveAttribute('data-image-state', 'empty');
+    expect(document.querySelector('img')).toBeNull();
     rerender(<SourceImage src=" https://example.com/book.jpg " alt="Livro" />);
     expect(screen.getByRole('img', { name: 'Livro' })).toHaveAttribute('src', 'https://example.com/book.jpg');
     expect(screen.queryByText('Imagem indisponível')).not.toBeInTheDocument();

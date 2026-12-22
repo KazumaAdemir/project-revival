@@ -19,7 +19,11 @@ function ImageRequest({ src, srcSet, onLoad, onError, ...props }: ImgHTMLAttribu
     }
   }, []);
 
-  if (!hasSource || state === 'error') {
+  if (!hasSource) {
+    return <div className="w-full h-full flex items-center justify-center bg-nb-off-white text-nb-black/30" role="img" aria-label={props.alt || 'Sem imagem'} data-image-state="empty"><ImageOff className="w-8 h-8" aria-hidden="true" /></div>;
+  }
+
+  if (state === 'error') {
     return <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-nb-off-white text-nb-black/50" role="img" aria-label={props.alt || 'Imagem indisponível'} data-image-state="error"><ImageOff className="w-8 h-8" /><span className="nb-caption">Imagem indisponível</span></div>;
   }
 

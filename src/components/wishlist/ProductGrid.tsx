@@ -5,6 +5,8 @@ import { Button } from './ui/Button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select';
 import { ProductCard } from './ProductCard';
 import { Badge } from './ui/Badge';
+import { useCatalog } from '@/lib/catalog';
+import { CategoryIcon } from './CategoryIcon';
 import type { Product, ProductCategory } from '@/types/wishlist';
 
 interface ProductGridProps {
@@ -37,15 +39,8 @@ export function ProductGrid({
   const setShowOnlyAvailable = (v: boolean) => update({ available: v || undefined });
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  const categories = [
-    { value: 'all', label: 'Todas' },
-    { value: 'livros', label: 'Livros' },
-    { value: 'perfumes', label: 'Perfumes' },
-    { value: 'higiene', label: 'Higiene' },
-    { value: 'mangas', label: 'Mangás' },
-    { value: 'ferramentas', label: 'Ferramentas' },
-    { value: 'diversos', label: 'Diversos' },
-  ] as const;
+  const { categoriesData } = useCatalog();
+  const categories = [{ value: 'all', label: 'Todas', icon: 'package' }, ...categoriesData.map(c => ({ value: c.slug, label: c.name, icon: c.icon }))];
 
   const filteredProducts = useMemo(() => {
     let result = [...products];
@@ -124,7 +119,7 @@ export function ProductGrid({
       {showFilters && (
         <div className="nb-card p-4 lg:p-6">
           {/* Search Bar */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-4">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 mb-2 sm:gap-4">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-nb-black/40" aria-hidden="true" />
               <input
@@ -140,6 +135,8 @@ export function ProductGrid({
             <Button
               variant="outline"
               size="md"
+              aria-expanded={isFilterOpen}
+              aria-controls="catalog-filters"
               onClick={() => setIsFilterOpen(!isFilterOpen)}
               className="whitespace-nowrap gap-2"
             >
@@ -160,16 +157,16 @@ export function ProductGrid({
 
           {/* Advanced Filters */}
           {isFilterOpen && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-nb-black/10 animate-in slide-in-from-top-2">
+            <div id="catalog-filters" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-nb-black/10 animate-in slide-in-from-top-2">
               <div>
                 <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as ProductCategory | 'all')}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Categoria">
                     <SelectValue placeholder="Categoria" />
                   </SelectTrigger>
                   <SelectContent>
                     {categories.map(cat => (
                       <SelectItem key={cat.value} value={cat.value}>
-                        {cat.label}
+                        <span className="flex items-center gap-2"><CategoryIcon icon={cat.icon} />{cat.label}</span>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -202,7 +199,7 @@ export function ProductGrid({
               </div>
 
               <div className="flex items-end">
-                <label className="flex items-center gap-2 cursor-pointer w-full">
+                <label className="flex items-center gap-2 cursor-pointer w-full min-h-11">
                   <input
                     type="checkbox"
                     checked={showOnlyAvailable}
@@ -219,7 +216,7 @@ export function ProductGrid({
           {(hasActiveFilters || searchQuery) && (
             <div className="flex flex-wrap gap-2 mt-4">
               {searchQuery && (
-                <Badge variant="category" category="livros" className="gap-1" onClick={() => setSearchQuery('')}>
+                <Badge variant="category" className="gap-1" onClick={() => setSearchQuery('')}>
                   <span>"{searchQuery}"</span>
                   <button type="button" className="ml-1 hover:text-nb-pink" aria-label="Remover filtro de pesquisa">×</button>
                 </Badge>

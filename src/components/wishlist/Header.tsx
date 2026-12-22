@@ -4,13 +4,16 @@ import { useState } from 'react';
 import { cn } from '@/lib/wishlist-utils';
 import { Button } from './ui/Button';
 import { useCatalog } from '@/lib/catalog';
-import { getCategoryIcon } from '@/lib/wishlist-utils';
+import { CategoryIcon } from './CategoryIcon';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/Dialog';
+import { categoryStyle } from '@/lib/category-presentation';
 
 export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const { categoriesData } = useCatalog();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -49,7 +52,7 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            {navigationItems.map((item) => (
+            {navigationItems.filter(item => item.href !== "/categorias").map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
@@ -65,24 +68,22 @@ export function Header() {
             ))}
 
             {/* Category Dropdown */}
-            <div className="relative group">
-              <button className="nb-body-sm font-semibold uppercase tracking-wide text-nb-black/60 hover:text-nb-black flex items-center gap-1.5">
+            <div className="relative group" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsCategoryOpen(false); }}>
+              <button onClick={() => setIsCategoryOpen(!isCategoryOpen)} aria-expanded={isCategoryOpen} aria-controls="header-categories" className="nb-body-sm font-semibold uppercase tracking-wide text-nb-black/60 hover:text-nb-black flex items-center gap-1.5">
                 Categorias
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <div className="absolute left-0 top-full mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-nb nb-card nb-card-sm shadow-nb-lg">
-                <div className="p-2">
+              <div id="header-categories" className={cn("absolute right-0 top-full w-64 max-h-[70dvh] overflow-y-auto transition-all duration-nb nb-card nb-card-sm shadow-nb-lg", isCategoryOpen ? "visible opacity-100" : "invisible opacity-0 group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100")}>
+                <div className="p-2"><Link to="/categorias" className="flex items-center min-h-11 px-3 nb-body-sm font-semibold">Ver todas as categorias</Link>
                   {categoriesData.map((cat) => (
                     <Link
                       key={cat.slug}
                       to="/produtos" search={{ category: cat.slug }}
                       className="flex items-center gap-3 px-3 py-2 rounded-nb-sm hover:bg-nb-black/5 transition-colors duration-nb"
                     >
-                      <span className={cn('w-5 h-5 flex items-center justify-center', getCategoryIcon(cat.slug))}>
-                        {/* Icon would go here */}
-                      </span>
+                      <span className="rounded-nb-sm p-1" style={categoryStyle(cat.color)}><CategoryIcon icon={cat.icon} /></span>
                       <span className="nb-body-sm">{cat.name}</span>
                       <span className="ml-auto nb-badge nb-badge-sm">{cat.product_count}</span>
                     </Link>
@@ -114,7 +115,7 @@ export function Header() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-nb-black animate-in slide-in-from-top-2">
+          <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-nb-black animate-in slide-in-from-top-2">
             <div className="flex flex-col gap-2">
               {navigationItems.map((item) => (
                 <Link
@@ -138,7 +139,7 @@ export function Header() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Pesquisar produtos..."
-                    className="flex-1 nb-input nb-input-sm"
+                    className="flex-1 min-w-0 nb-input nb-input-sm"
                     aria-label="Pesquisar produtos"
                   />
                   <Button type="submit" variant="primary" size="sm">
@@ -150,37 +151,16 @@ export function Header() {
           </div>
         )}
 
-        {/* Search Modal */}
-        {isSearchOpen && (
-          <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Pesquisa">
-            <div className="absolute inset-0 bg-nb-black/50 backdrop-blur-sm" onClick={() => setIsSearchOpen(false)} />
-            <div className="absolute top-20 left-4 right-4 nb-card shadow-nb-lg animate-in slide-in-from-top-2">
-              <form onSubmit={handleSearch} className="p-4">
-                <div className="flex gap-2">
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Pesquisar produtos..."
-                    className="flex-1 nb-input"
-                    aria-label="Pesquisar produtos"
-                    autoFocus
-                  />
-                  <Button type="submit" variant="primary" size="md">
-                    Buscar
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={() => setIsSearchOpen(false)}
-                    className="nb-btn nb-btn-ghost nb-btn-md"
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+        <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+          <DialogContent>
+            <DialogTitle>Pesquisa</DialogTitle>
+            <DialogDescription>Encontre um presente na lista.</DialogDescription>
+            <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row">
+              <input type="search" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Pesquisar produtos..." className="nb-input min-w-0" aria-label="Pesquisar produtos" autoFocus />
+              <Button type="submit">Buscar</Button>
+            </form>
+          </DialogContent>
+        </Dialog>
       </nav>
     </header>
   );

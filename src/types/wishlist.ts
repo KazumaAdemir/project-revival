@@ -17,13 +17,7 @@ export interface Product {
   updated_at: string;
 }
 
-export type ProductCategory = 
-  | 'livros' 
-  | 'perfumes' 
-  | 'higiene' 
-  | 'mangas' 
-  | 'ferramentas' 
-  | 'diversos';
+export type ProductCategory = string;
 
 export type ProductStatus = 'available' | 'reserved' | 'gifted';
 
