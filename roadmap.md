@@ -6,8 +6,11 @@
 - [ ] Existing live data and administrator identities: waiting for CSV/JSON exports from the original service.
 - [ ] Administrator create/edit/delete, cancellation and received-gift verification: waiting for an authorized administrator account; test account creation was declined.
 - [ ] Imported-user email verification, new password and original-record access: waiting for exports and user verification.
-- [ ] Repair product images using verified exact-product sources; preserve layout and test all categories, reload and fallback.
-- [ ] Verify and repair exact Konosuba manga volume 10–19 images; user confirmed manga, not light novels.
+- [x] Audit all 103 catalog products: 83 image URLs load, 14 are empty and 6 external KaBuM images return HTTP 403.
+- [x] Repair 26 empty product images with exact main photos verified on their Amazon source pages; host them as project assets and validate catalog/detail loading, aspect ratio, object-fit and lazy loading.
+- [x] Verify exact Konosuba manga volume 10–19 images load; user confirmed manga, not light novels.
+- [ ] Manual image review for 14 products: Mercado Livre security checks block prod-62, prod-64, prod-66, prod-67, prod-70, prod-73, prod-78, prod-79, prod-80, prod-81, prod-84, prod-85 and prod-86; Shopee blocks prod-63. No substitute images used.
+- [ ] Manual image review for 6 KaBuM products: prod-52, prod-56, prod-57, prod-58, prod-59 and prod-60 have confirmed product pages and main-image URLs, but the CDN returns HTTP 403 for image downloads. Existing records preserved.
 - [ ] Two research links and mystery item: waiting for identifiable product details when sources cannot establish them.
 - [ ] Publishing and cutover: waiting for verification and user publishing.
 
