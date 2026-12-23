@@ -82,6 +82,10 @@ const localProductImages: Record<string, string> = {
   'prod-102': '/images/products/prod-102.jpg',
   'prod-103': '/images/products/prod-103.jpg',
   'prod-104': '/images/products/prod-104.jpg',
+  'prod-105': '/images/products/prod-105.jpg',
+  'prod-19': '/images/products/prod-19.jpg',
+  'prod-47': '/images/products/prod-47.jpg',
+  'prod-48': '/images/products/prod-48.jpg',
 };
 
 export function resolveProductImage(id: string, imageUrl: string | null | undefined): string {
