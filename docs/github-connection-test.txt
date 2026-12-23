@@ -1,0 +1,4 @@
+GitHub connection test
+
+This file validates read/write access for the ChatGPT GitHub integration.
+Created on a dedicated test branch. No production files were changed.
