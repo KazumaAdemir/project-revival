@@ -122,7 +122,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="nb-grid nb-grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {features.map((feature) => (
               <div key={feature.title} className="nb-card p-6 text-center group">
                 <div className="inline-flex items-center justify-center w-14 h-14 bg-nb-black rounded-nb shadow-nb mb-4 group-hover:shadow-nb-lg transition-shadow duration-nb">
@@ -188,13 +188,13 @@ function Home() {
             </Button>
           </div>
 
-          <div className="nb-grid nb-grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {featuredProducts.map((product) => (
               <div
                 key={product.id}
                 className="nb-card overflow-hidden group block"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-nb-black/5">
+                <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden bg-nb-black/5">
                   <SourceImage
                     src={product.image_url}
                     alt={product.name}
@@ -208,8 +208,8 @@ function Home() {
                     </span>
                   </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="nb-heading-sm mb-2 line-clamp-1">{product.name}</h3>
+                <div className="p-3 sm:p-5">
+                  <h3 className="nb-heading-sm mb-2 line-clamp-2">{product.name}</h3>
                   <p className="nb-body-sm text-nb-black/60 mb-3 line-clamp-2">{product.description}</p>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="nb-heading-sm">

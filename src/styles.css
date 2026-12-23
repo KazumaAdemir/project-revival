@@ -314,13 +314,13 @@
   
   /* Grid */
   @utility nb-grid {
-    @apply grid grid-cols-1 gap-5 sm:gap-8;
+    @apply grid grid-cols-1 gap-3 sm:gap-8;
   }
   
   @utility nb-grid-cols-1 { @apply grid-cols-1; }
-  @utility nb-grid-cols-2 { @apply sm:grid-cols-2; }
-  @utility nb-grid-cols-3 { @apply sm:grid-cols-2 lg:grid-cols-3; }
-  @utility nb-grid-cols-4 { @apply sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
+  @utility nb-grid-cols-2 { @apply grid-cols-2; }
+  @utility nb-grid-cols-3 { @apply grid-cols-2 sm:grid-cols-2 lg:grid-cols-3; }
+  @utility nb-grid-cols-4 { @apply grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
   
   /* Heading Styles */
   @utility nb-heading-xl { @apply font-display font-bold uppercase tracking-tight text-display-xl; }

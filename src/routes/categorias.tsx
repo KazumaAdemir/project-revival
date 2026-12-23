@@ -26,7 +26,7 @@ function Categories() {
         </header>
 
         {/* Categories Grid */}
-        <div className="nb-grid nb-grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 mb-10 sm:mb-16">
           {categoriesData.map((cat) => {
             const count = productsData.filter(p => p.category === cat.slug).length;
             
@@ -48,7 +48,7 @@ function Categories() {
         <section aria-labelledby="details-title">
           <h2 id="details-title" className="nb-heading-lg mb-8 text-center">DETALHES POR CATEGORIA</h2>
           
-          <div className="space-y-12 max-w-4xl mx-auto">
+          <div className="space-y-6 sm:space-y-10 max-w-4xl mx-auto">
             {categoriesData.map((cat) => {
               const categoryProducts = productsData.filter(p => p.category === cat.slug);
               const availableProducts = categoryProducts.filter(p => p.status === 'available' as ProductStatus);
@@ -56,8 +56,8 @@ function Categories() {
               const giftedProducts = categoryProducts.filter(p => p.status === 'gifted' as ProductStatus);
               
               return (
-                <div key={cat.slug} className="nb-card p-6 lg:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div key={cat.slug} className="nb-card p-4 sm:p-6 lg:p-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 shrink-0 rounded-nb flex items-center justify-center shadow-nb" style={categoryStyle(cat.color)}>
                         <CategoryIcon icon={cat.icon} className="w-6 h-6" />
