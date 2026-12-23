@@ -114,7 +114,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
     <Card variant="interactive" className="h-full flex flex-col">
       {ready && <span data-testid="gift-ready" className="sr-only">Presente pronto</span>}
       {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-nb-black/5">
+      <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden bg-nb-black/5">
         <SourceImage
           src={product.image_url}
           alt={product.name}
@@ -122,13 +122,13 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
           loading="lazy"
         />
         {/* Status Badge on Image */}
-        <div className="absolute top-3 left-3">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
           <Badge variant="status" status={product.status} className="shadow-nb">
             {currentStatus.label}
           </Badge>
         </div>
         {/* Category Badge on Image */}
-        <div className="absolute bottom-3 right-3 max-w-[65%]">
+        <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 max-w-[70%]">
           <Badge variant="category" category={product.category} className="shadow-nb">
             {product.category}
           </Badge>
@@ -144,7 +144,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
       {/* Content */}
       <CardContent className="flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="nb-heading-sm flex-1 pr-2">{product.name}</h3>
+          <h3 className="nb-heading-sm flex-1 pr-1 sm:pr-2 line-clamp-2">{product.name}</h3>
         </div>
         
         {(product.brand || product.author) && (
@@ -153,7 +153,7 @@ export function ProductCard({ product, variant = 'default', onReserve }: Product
           </p>
         )}
 
-        <p className="nb-body-sm text-nb-black/70 line-clamp-3 mb-4 flex-1">
+        <p className="nb-body-sm text-nb-black/70 line-clamp-2 sm:line-clamp-3 mb-3 sm:mb-4 flex-1">
           {product.description}
         </p>
 
